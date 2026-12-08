@@ -1,9 +1,9 @@
 cmake_minimum_required(VERSION 3.29)
-project(RackRandomizer VERSION 1.0.0 LANGUAGES CXX RC)
+project(RackRandomizer VERSION 1.0.2 LANGUAGES CXX RC)
 
-set(D2RL_SDK_ROOT "" CACHE PATH "Root of D2RLoader PluginSDK 0.4.0")
+set(D2RL_SDK_ROOT "" CACHE PATH "Root of D2RLoader PluginSDK 0.5.0")
 if(NOT EXISTS "${D2RL_SDK_ROOT}/include/D2RLPlugin/api.h")
-  message(FATAL_ERROR "Set D2RL_SDK_ROOT to the D2RLoader PluginSDK 0.4.0 directory.")
+  message(FATAL_ERROR "Set D2RL_SDK_ROOT to the D2RLoader PluginSDK 0.5.0 directory.")
 endif()
 add_library(rack_randomizer SHARED src/plugin.cpp src/plugin.rc)
 target_include_directories(rack_randomizer PRIVATE "${D2RL_SDK_ROOT}/include")

@@ -15,7 +15,7 @@ constexpr D2RL::PluginInfo Info{
     .abiVersion = D2RL_PLUGIN_ABI_VERSION,
     .id = "rack-randomizer",
     .name = "Rack Randomizer",
-    .version = "1.0.0",
+    .version = "1.0.2",
     .author = "MadMike",
     .description = "Randomizes weapon and armor rack base selection in offline games.",
     .flags = D2RL::PluginFlags::Server | D2RL::PluginFlags::NativeHooks,
@@ -38,14 +38,14 @@ struct RackProfile {
 };
 
 constexpr RackProfile Armor{
-    "SelectArmorDropRow", 0x43F4F0, 499, 0x7E08CEA187BDF83B,
-    0x43F584, 0x3E2B622, {0xFF, 0x25, 0x80, 0xF6, 0xFF, 0xFF},
-    0x3E2ACA8, 0xE75E4B2022D3CFAB,
+    "SelectArmorDropRow", 0x43F4F0, 499, 0x509EFF96EA20B2B8,
+    0x43F584, 0x3E2C328, {0xFF, 0x25, 0x3A, 0xF2, 0xFF, 0xFF},
+    0x3E2B568, 0xFF8BAE7D5FE5AEA4,
 };
 constexpr RackProfile Weapon{
-    "SelectWeaponDropRow", 0x4414C0, 533, 0x1EB55855E83E8530,
-    0x441566, 0x3E2B628, {0xFF, 0x25, 0x82, 0xF6, 0xFF, 0xFF},
-    0x3E2ACB0, 0x1D687B2187677198,
+    "SelectWeaponDropRow", 0x4414C0, 533, 0xE8A4FE49408568EF,
+    0x441566, 0x3E2C32E, {0xFF, 0x25, 0x3C, 0xF2, 0xFF, 0xFF},
+    0x3E2B570, 0x07B55D45167E705B,
 };
 
 // The server's player-count code reads this byte as the game mode.
@@ -175,9 +175,9 @@ extern "C" __declspec(dllexport) bool D2RLoaderLoadPlugin(const D2RL::PluginCont
     std::uintptr_t criteria{};
     if (!core || !Matches(ExeBase + ModeReaderRva, ModeReader)
         || !MatchesBody(ExeBase + 0x2EFBF0, 16, 0x9146A8FFCA39B92A)
-        || !ReadBytes(coreBase + 0x6FFBF8, &criteria, sizeof(criteria))
+        || !ReadBytes(coreBase + 0x8D8510, &criteria, sizeof(criteria))
         || criteria != ExeBase + 0x4445E0
-        || !MatchesBody(criteria, 0x95, 0xB2C91D27C0BC07A3)
+        || !MatchesBody(criteria, 0x95, 0xB274DE40ECB0C944)
         || !MatchesBody(ExeBase + 0x153B00, 0x60, 0x81D7ABFA72A1C3D3)) {
         ctx->LogError("Rack Randomizer could not verify the native mode or RNG contract.");
         return false;
